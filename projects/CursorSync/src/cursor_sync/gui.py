@@ -375,7 +375,13 @@ class CursorSyncApp:
             self._handle_result(result)
             self.refresh_projects()
 
-        self._run_background("正在同步工程、配置和对话…", lambda: FullSync(config=self.config).sync_all(), done)
+        def worker():
+            import os
+
+            os.environ["CURSOR_SYNC_GIT_INTERACTIVE"] = "1"
+            return FullSync(config=self.config).sync_all()
+
+        self._run_background("正在同步工程、配置和对话…", worker, done)
 
     def _run_sync_action(self, title: str, worker: Callable[[str], SyncResult]) -> None:
         path = self._require_project()

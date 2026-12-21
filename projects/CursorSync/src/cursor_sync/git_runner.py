@@ -39,8 +39,9 @@ class GitRunner:
         extra_env: dict[str, str] | None = None,
     ) -> GitOutput:
         env = os.environ.copy()
-        env["GIT_TERMINAL_PROMPT"] = "0"
-        env["GCM_INTERACTIVE"] = "never"
+        interactive = os.environ.get("CURSOR_SYNC_GIT_INTERACTIVE") == "1"
+        env["GIT_TERMINAL_PROMPT"] = "1" if interactive else "0"
+        env["GCM_INTERACTIVE"] = "auto" if interactive else "never"
         env["LC_ALL"] = "C"
         if extra_env:
             env.update(extra_env)
@@ -55,7 +56,7 @@ class GitRunner:
                 errors="replace",
                 env=env,
                 creationflags=creationflags,
-                timeout=90,
+                timeout=180 if os.environ.get("CURSOR_SYNC_GIT_INTERACTIVE") == "1" else 90,
             )
         except subprocess.TimeoutExpired as exc:
             raise GitError("连接 GitHub 超时。请检查网络，并确认本机已经登录 GitHub。") from exc

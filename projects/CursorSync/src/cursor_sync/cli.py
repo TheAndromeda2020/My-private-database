@@ -31,6 +31,9 @@ def cmd_cloud(args: argparse.Namespace) -> int:
 def cmd_sync_all(_: argparse.Namespace) -> int:
     from cursor_sync.full_sync import FullSync
 
+    import os
+
+    os.environ["CURSOR_SYNC_GIT_INTERACTIVE"] = "1"
     return _print_result(FullSync().sync_all())
 
 
