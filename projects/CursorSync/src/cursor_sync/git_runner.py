@@ -45,16 +45,20 @@ class GitRunner:
         if extra_env:
             env.update(extra_env)
         creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        completed = subprocess.run(
-            [self.git_exe, *args],
-            cwd=str(cwd) if cwd else None,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            env=env,
-            creationflags=creationflags,
-        )
+        try:
+            completed = subprocess.run(
+                [self.git_exe, *args],
+                cwd=str(cwd) if cwd else None,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                env=env,
+                creationflags=creationflags,
+                timeout=90,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise GitError("连接 GitHub 超时。请检查网络，并确认本机已经登录 GitHub。") from exc
         output = GitOutput(completed.returncode, completed.stdout, completed.stderr)
         if check and completed.returncode != 0:
             detail = (completed.stderr or completed.stdout).strip()

@@ -68,7 +68,9 @@ class Phase1SyncTests(unittest.TestCase):
         (project / ".env").write_text("API_KEY=demo\n", encoding="utf-8")
         (project / "id_rsa").write_text("dummy\n", encoding="utf-8")
         (project / "notes.txt").write_text(
-            "-----BEGIN OPENSSH PRIVATE KEY-----\nabc\n-----END OPENSSH PRIVATE KEY-----\n",
+            "-----BEGIN OPENSSH PRIVATE KEY-----\n"
+            + ("A" * 64)
+            + "\n-----END OPENSSH PRIVATE KEY-----\n",
             encoding="utf-8",
         )
         hits = scan_project(project)

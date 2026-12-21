@@ -6,7 +6,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from typing import Callable
 
-from cursor_sync.app_config import AppConfig, device_name
+from cursor_sync.app_config import AppConfig, device_name, log_dir
 from cursor_sync.backup import list_backups, restore_backup
 from cursor_sync.git_finder import find_git
 from cursor_sync.gui_text import result_log_lines, status_cards
@@ -152,10 +152,15 @@ class CursorSyncApp:
         self.log_text.pack(fill="both", expand=True, padx=8, pady=8)
 
     def log(self, message: str) -> None:
+        text = message.rstrip() + "\n"
         self.log_text.configure(state="normal")
-        self.log_text.insert("end", message.rstrip() + "\n")
+        self.log_text.insert("end", text)
         self.log_text.see("end")
         self.log_text.configure(state="disabled")
+        path = log_dir() / "app.log"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(text)
 
     def refresh_projects(self) -> None:
         self.config.load()

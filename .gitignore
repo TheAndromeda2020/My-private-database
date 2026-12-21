@@ -13,8 +13,10 @@ id_ecdsa
 id_ecdsa.*
 credentials.json
 *credentials*
-*secret*
-*token*
+secrets.json
+secret.json
+tokens.json
+token.json
 .ssh/
 node_modules/
 .venv/
@@ -31,7 +33,6 @@ build/
 Thumbs.db
 Desktop.ini
 # <<< Cursor Sync 默认排除 <<<
-
 local-paths.json
 *.vscdb
 *.vscdb-wal

@@ -46,11 +46,25 @@ class FullSync:
             if blocked:
                 return SyncResult(False, "sync-all", "云端同步目录中发现敏感文件，已停止推送。", blocked_secrets=blocked)
             self._commit_push(root)
-            return SyncResult(True, "sync-all", "全部同步完成。\n" + "\n".join(notes))
+            result = SyncResult(True, "sync-all", "全部同步完成。\n" + "\n".join(notes))
+            self._write_log(result.message)
+            return result
         except ChatSyncError as exc:
-            return SyncResult(False, "sync-all", str(exc))
+            result = SyncResult(False, "sync-all", str(exc))
+            self._write_log(result.message)
+            return result
         except Exception as exc:
-            return SyncResult(False, "sync-all", f"全部同步失败：{exc}")
+            result = SyncResult(False, "sync-all", f"全部同步失败：{exc}")
+            self._write_log(result.message)
+            return result
+
+    def _write_log(self, message: str) -> None:
+        from cursor_sync.app_config import log_dir
+
+        path = log_dir() / "app.log"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(message.rstrip() + "\n")
 
     def _ensure_cloud(self) -> None:
         root = cloud_dir()
@@ -83,9 +97,21 @@ class FullSync:
         if not self.git.remote_url(root):
             return
         fetched = self.git.run(["fetch", "origin"], cwd=root, check=False)
+        if fetched.code != 0:
+            listed = self.git.run(["ls-remote", "origin"], cwd=root, check=False)
+            if listed.code == 0 and not listed.stdout.strip():
+                return
+            detail = (fetched.stderr or fetched.stdout or listed.stderr).strip()
+            if "Could not connect" in detail or "Failed to connect" in detail:
+                raise RuntimeError("无法连接 GitHub。请检查网络后重试。")
+            if "Authentication failed" in detail or "could not read Username" in detail or "terminal prompts disabled" in detail:
+                raise RuntimeError("GitHub 登录失败。请先在本机登录 GitHub，再重新同步。")
+            if "Repository not found" in detail:
+                raise RuntimeError("找不到这个 GitHub 仓库。请确认地址正确，并且仓库是你有权限的私有仓库。")
+            raise RuntimeError("获取云端失败：" + detail)
         branch = self.git.current_branch(root)
         remote_ref = self.git.run(["rev-parse", "--verify", f"origin/{branch}"], cwd=root, check=False)
-        if fetched.code != 0 or remote_ref.code != 0:
+        if remote_ref.code != 0:
             return
         if not self.git.has_commits(root):
             self.git.run(["checkout", "-B", branch, f"origin/{branch}"], cwd=root)
@@ -115,13 +141,16 @@ class FullSync:
             source = root / folder
             if not source.exists():
                 continue
-            if not local.exists():
+            local_text = paths.get(name) or ""
+            local = Path(local_text) if local_text else Path()
+            if not local_text or not local.exists():
                 local = source
                 paths[name] = str(local)
                 notes.append(f"工程 {name} 已放到 {local}")
+            elif local.resolve() != source.resolve():
+                notes.append(f"工程 {name} 已保留本地文件，并写入同步目录。")
             else:
-                self._mirror(source, local)
-                notes.append(f"工程 {name} 已从云端更新到本地。")
+                notes.append(f"工程 {name} 使用同步目录中的文件。")
             if not self.config.find(name):
                 self.config.upsert(self.config.find(str(local)) or _record(name, str(local)))
         manifest["projects"] = list(known.values())
@@ -159,7 +188,14 @@ class FullSync:
                 self.git.run(["commit", "-m", f"Cursor Sync: {device_name()} 全部同步"], cwd=root)
         if self.git.remote_url(root):
             branch = self.git.current_branch(root)
-            self.git.run(["push", "-u", "origin", f"HEAD:{branch}"], cwd=root)
+            pushed = self.git.run(["push", "-u", "origin", f"HEAD:{branch}"], cwd=root, check=False)
+            if pushed.code != 0:
+                detail = (pushed.stderr or pushed.stdout).strip()
+                if "could not read Username" in detail or "Authentication failed" in detail or "terminal prompts disabled" in detail:
+                    raise RuntimeError("GitHub 登录失败。请先在本机登录 GitHub，再重新同步。")
+                if "Could not connect" in detail or "Failed to connect" in detail:
+                    raise RuntimeError("无法连接 GitHub。请检查网络后重试。")
+                raise RuntimeError("推送到 GitHub 失败：" + detail)
 
     def _mirror(self, source: Path, destination: Path) -> None:
         if not source.exists():

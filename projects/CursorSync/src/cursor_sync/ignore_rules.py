@@ -20,8 +20,10 @@ DEFAULT_IGNORE_PATTERNS = [
     "id_ecdsa.*",
     "credentials.json",
     "*credentials*",
-    "*secret*",
-    "*token*",
+    "secrets.json",
+    "secret.json",
+    "tokens.json",
+    "token.json",
     ".ssh/",
     "node_modules/",
     ".venv/",
@@ -53,6 +55,9 @@ def ensure_gitignore(project_path: str | Path) -> Path:
         return gitignore
     current = gitignore.read_text(encoding="utf-8")
     if BEGIN_MARK in current and END_MARK in current:
+        pre = current.split(BEGIN_MARK, 1)[0]
+        post = current.split(END_MARK, 1)[1].lstrip("\n")
+        gitignore.write_text(pre + block + post, encoding="utf-8")
         return gitignore
     suffix = "" if current.endswith("\n") or current == "" else "\n"
     gitignore.write_text(current + suffix + "\n" + block, encoding="utf-8")

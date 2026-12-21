@@ -207,6 +207,8 @@ class SyncEngine:
         remote = self.git.remote_url(root)
         if not remote:
             return SyncResult(False, "upload", "尚未连接远程仓库，请先执行 connect。")
+        if self.config.cloud_url and remote.rstrip("/") == self.config.cloud_url.rstrip("/"):
+            return SyncResult(False, "upload", "这个地址是同步仓库，请改用“同步全部”，不要把工程历史直接推上去。")
         self.git.run(["fetch", "origin"], cwd=root, check=False)
         branch = self.git.current_branch(root)
         if self._remote_branch_exists(root, branch) and self._is_behind(root, branch):
@@ -221,6 +223,8 @@ class SyncEngine:
         remote = self.git.remote_url(root)
         if not remote:
             return SyncResult(False, "download", "尚未连接远程仓库，请先执行 connect。")
+        if self.config.cloud_url and remote.rstrip("/") == self.config.cloud_url.rstrip("/"):
+            return SyncResult(False, "download", "这个地址是同步仓库，请改用“同步全部”，不要把同步仓库直接下载进工程。")
         self.git.run(["fetch", "origin"], cwd=root)
         branch = self.git.current_branch(root)
         if not self._remote_branch_exists(root, branch):
@@ -256,6 +260,8 @@ class SyncEngine:
         remote = self.git.remote_url(root)
         if not remote:
             return SyncResult(False, "sync", "尚未连接远程仓库，请先执行 connect。")
+        if self.config.cloud_url and remote.rstrip("/") == self.config.cloud_url.rstrip("/"):
+            return SyncResult(False, "sync", "这个地址是同步仓库，请改用“同步全部”，不要把工程历史直接推上去。")
         fetch = self.git.run(["fetch", "origin"], cwd=root, check=False)
         branch = self.git.current_branch(root)
         if fetch.code != 0 and not self._remote_branch_exists(root, branch):
