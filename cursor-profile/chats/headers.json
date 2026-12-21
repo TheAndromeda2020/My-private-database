@@ -1,0 +1,38 @@
+[
+  {
+    "composerId": "3bbb3397-f3a7-4afe-ade7-d049882e3cd5",
+    "workspaceId": "empty-window",
+    "createdAt": 1797155053198,
+    "lastUpdatedAt": null,
+    "isArchived": 0,
+    "isSubagent": 0,
+    "value": "{\"type\":\"head\",\"composerId\":\"3bbb3397-f3a7-4afe-ade7-d049882e3cd5\",\"createdAt\":1797155053198,\"unifiedMode\":\"agent\",\"forceMode\":\"edit\",\"hasUnreadMessages\":false,\"totalLinesAdded\":0,\"totalLinesRemoved\":0,\"hasBlockingPendingActions\":false,\"hasPendingPlan\":false,\"isDraft\":false,\"isWorktree\":false,\"worktreeStartedReadOnly\":false,\"isSpec\":false,\"isProject\":false,\"isBestOfNSubcomposer\":false,\"isEphemeral\":true,\"numSubComposers\":0,\"referencedPlans\":[],\"trackedGitRepos\":[],\"workspaceIdentifier\":{\"id\":\"empty-window\"}}"
+  },
+  {
+    "composerId": "empty-state-draft",
+    "workspaceId": "empty-window",
+    "createdAt": 1797155053757,
+    "lastUpdatedAt": 1797155053869,
+    "isArchived": 0,
+    "isSubagent": 0,
+    "value": "{\"type\":\"head\",\"composerId\":\"empty-state-draft\",\"lastUpdatedAt\":1797155053869,\"createdAt\":1797155053757,\"unifiedMode\":\"agent\",\"forceMode\":\"edit\",\"hasUnreadMessages\":false,\"totalLinesAdded\":0,\"totalLinesRemoved\":0,\"hasBlockingPendingActions\":false,\"isArchived\":false,\"isDraft\":true,\"draftTarget\":{\"type\":\"existing\",\"environment\":{\"id\":\"empty-window\"},\"displayName\":\"Start from scratch\"},\"isWorktree\":false,\"worktreeStartedReadOnly\":false,\"isSpec\":false,\"isProject\":false,\"isBestOfNSubcomposer\":false,\"numSubComposers\":0,\"referencedPlans\":[],\"trackedGitRepos\":[],\"workspaceIdentifier\":{\"id\":\"empty-window\"},\"hasBeenInSidebar\":false,\"unarchivedAt\":1797155053869}"
+  },
+  {
+    "composerId": "04f36f2f-52c4-4d23-82cc-e8d0b6e6148d",
+    "workspaceId": "empty-window",
+    "createdAt": 1797155687725,
+    "lastUpdatedAt": 1797155688224,
+    "isArchived": 1,
+    "isSubagent": 0,
+    "value": "{\"type\":\"head\",\"composerId\":\"04f36f2f-52c4-4d23-82cc-e8d0b6e6148d\",\"name\":\"Codebase improvement task\",\"lastUpdatedAt\":1797155688224,\"createdAt\":1797155687725,\"unifiedMode\":\"agent\",\"forceMode\":\"edit\",\"hasUnreadMessages\":false,\"totalLinesAdded\":0,\"totalLinesRemoved\":0,\"subtitle\":\"Find a small, valuable improvement that fits this codebase a…\",\"hasBlockingPendingActions\":false,\"hasPendingPlan\":false,\"isArchived\":true,\"isDraft\":false,\"isWorktree\":false,\"worktreeStartedReadOnly\":false,\"isSpec\":false,\"isProject\":false,\"isBestOfNSubcomposer\":false,\"numSubComposers\":0,\"referencedPlans\":[],\"trackedGitRepos\":[],\"workspaceIdentifier\":{\"id\":\"empty-window\"},\"agentLocation\":{\"type\":\"local\",\"environment\":{\"id\":\"empty-window\"},\"status\":\"active\"},\"agentLocationHistory\":[{\"id\":\"46b62ebf-9865-4275-be0c-56a5d212f13c\",\"timestamp\":1797155687697,\"destination\":{\"type\":\"local\"},\"location\":{\"type\":\"local\",\"environment\":{\"id\":\"empty-window\"},\"status\":\"active\"},\"reason\":\"created\"}],\"archivedAt\":1797155690594}"
+  },
+  {
+    "composerId": "8cc514e0-0a6c-4098-b537-c25937a34d9c",
+    "workspaceId": "e9ee4f7fde1410e2f2964e2cae851274",
+    "createdAt": 1797158959258,
+    "lastUpdatedAt": null,
+    "isArchived": 0,
+    "isSubagent": 0,
+    "value": "{\"type\":\"head\",\"composerId\":\"8cc514e0-0a6c-4098-b537-c25937a34d9c\",\"createdAt\":1797158959258,\"unifiedMode\":\"agent\",\"forceMode\":\"edit\",\"hasUnreadMessages\":false,\"totalLinesAdded\":0,\"totalLinesRemoved\":0,\"hasBlockingPendingActions\":false,\"hasPendingPlan\":false,\"isDraft\":false,\"isWorktree\":false,\"worktreeStartedReadOnly\":false,\"isSpec\":false,\"isProject\":false,\"isBestOfNSubcomposer\":false,\"numSubComposers\":0,\"referencedPlans\":[],\"trackedGitRepos\":[],\"workspaceIdentifier\":{\"id\":\"e9ee4f7fde1410e2f2964e2cae851274\",\"uri\":{\"$mid\":1,\"fsPath\":\"c:\\\\Users\\\\29382\",\"_sep\":1,\"external\":\"file:///c%3A/Users/29382\",\"path\":\"/C:/Users/29382\",\"scheme\":\"file\"}}}"
+  }
+]
