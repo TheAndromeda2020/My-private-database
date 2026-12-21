@@ -1,0 +1,5 @@
+{
+  "window.autoDetectColorScheme": true,
+  "cursor.composer.queueMessageDefaultBehavior": "steer",
+  "cursor.composer.queueManualSendBehavior2": "steer"
+}

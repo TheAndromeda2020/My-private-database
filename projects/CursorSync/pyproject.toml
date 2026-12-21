@@ -1,0 +1,17 @@
+[project]
+name = "cursor-sync"
+version = "0.1.0"
+description = "Cursor Sync：两台 Windows 电脑之间的 Cursor 工程同步工具"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Cursor Sync" }]
+
+[project.scripts]
+cursor-sync = "cursor_sync.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

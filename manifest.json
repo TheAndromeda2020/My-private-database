@@ -1,0 +1,9 @@
+{
+  "projects": [
+    {
+      "name": "CursorSync",
+      "folder": "projects/CursorSync"
+    }
+  ],
+  "device": "A-MARS"
+}
